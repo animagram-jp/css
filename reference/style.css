@@ -106,6 +106,10 @@ body > header {
     }
 }
 
+input[type="range"] {
+    inline-size: 8rem;
+}
+
 input[name="hue"] {
     --hue-track: linear-gradient(
         to right in oklch,
@@ -196,7 +200,7 @@ table[data-print] {
         max-inline-size: 100%;
     }
 
-    fieldset[data-union="inline"] {
+    :where(fieldset, div[role="group"])[data-union="inline"] {
         display:     block flow;
         white-space: normal;
     }
