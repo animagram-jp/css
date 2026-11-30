@@ -38,6 +38,16 @@ Common layer files are as follows:
 5. [data_sign.css(@layer css.data_sign)](./css/data_sign.css): 5th layer defining data-sign and data-facet attributes.
 6. [data_union.css(@layer css.data_union)](./css/data_union.css): 6th layer defining data-union attribute: removes the gap between adjacent controls and squares their shared corners.
 
+# Hidden
+
+| Selector | display | visibility | Applied by |
+|-|-|-|-|
+| `[hidden]` | `none !important` | - | [reset.css](./css/reset.css) |
+| `[hidden="until-found"]` | browser default | - | - |
+| `body[hidden]` | `block` | `hidden !important` | [reset.css](./css/reset.css) |
+
+`body[hidden]` is laid out while hidden, so fonts load and sizes can be measured. Remove `hidden` from `body` after `document.fonts.ready` resolves. A descendant with `visibility: visible` is shown even while `body` is hidden.
+
 # Color
 
 Custom properties are defined in [base.css](./css/base.css).
