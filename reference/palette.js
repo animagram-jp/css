@@ -1,4 +1,3 @@
-// --- channels ---
 export const CHANNEL = {
     accent_red: [255, 40, 0],
     accent_yellow: [250, 245, 0],
@@ -20,7 +19,6 @@ const CONTRAST_ENHANCED = 7;
 const CONTRAST_MINIMUM = 4.5;
 const CONTRAST_GRAPHICAL = 3;
 
-// --- Scheme ink/paper. more-contrast is the sRGB maximum; less-contrast the derived threshold. ---
 export const FAMILY = {
     light: {
         "light": {
@@ -207,7 +205,6 @@ export function solve_family(scheme_set, grid) {
     return { emphasis_ink, success, error, visited };
 }
 
-// Requirements that must hold in EVERY scheme of the family.
 export function check_requirement(palette, scheme_set) {
     const missing = Object.entries(palette).filter(([, candidate]) => !candidate).map(([role]) => `${role}: NO SOLUTION`);
     if (missing.length) return missing;

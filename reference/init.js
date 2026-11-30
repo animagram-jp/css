@@ -1,5 +1,3 @@
-// example Javascript for animagram-jp/css/index.html demonstration and test
-
 import { solve } from "./palette.js";
 
 const ICON_BADGE = {
@@ -8,7 +6,7 @@ const ICON_BADGE = {
 };
 
 const ICON_BADGE_RADIUS_RATIO = 5 / 32;
-const ICON_BADGE_STROKE_RATIO = 0.3; // stroke width against radius
+const ICON_BADGE_STROKE_RATIO = 0.3;
 
 const REPORT_URL = "./reference/test.json";
 const REPORT_ROW_MAXIMUM = 32;
