@@ -8,10 +8,12 @@ on run argv
 	tell application "Safari"
 		activate
 		make new document with properties {URL:pageURL}
-		repeat 120 times
-			if (do JavaScript "String(location.protocol.startsWith('http') && document.readyState === 'complete' && document.fonts.status === 'loaded')" in document 1) is "true" then exit repeat
+		repeat with attempt from 1 to 120
+			set loadState to do JavaScript "[location.href, document.readyState, document.fonts.status, Math.round(performance.now())].join(' ')" in document 1
+			if loadState starts with "http" and loadState contains " complete loaded " then exit repeat
 			delay 0.5
 		end repeat
+		log "load wait: attempt " & attempt & ", " & loadState
 	end tell
 
 	tell application "System Events"
