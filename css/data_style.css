@@ -239,6 +239,7 @@
 
     *:focus-visible,
     [data-union] > label:has(> input:is([type="radio"], [type="checkbox"]):focus-visible),
+    label:has(> input[type="radio"][role="tab"]:focus-visible),
     :where(input[type="checkbox"], input[type="radio"]):where(:active) {
         outline-color:  var(--color-focus);
         outline-offset: 0;
