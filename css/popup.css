@@ -70,7 +70,8 @@
 
     [popovertarget]:not(
         :disabled,
-        [aria-disabled="true"]
+        [aria-disabled="true"],
+        [data-surround="fill"]
     ) {
         color: var(--color-ink);
     }

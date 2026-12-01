@@ -288,4 +288,8 @@
         display: block;
         visibility: hidden !important;
     }
+
+    :where(template) {
+        display: none !important;
+    }
 }

@@ -45,6 +45,7 @@ Common layer files are as follows:
 | `[hidden]` | `none !important` | - | [reset.css](./css/reset.css) |
 | `[hidden="until-found"]` | browser default | - | - |
 | `body[hidden]` | `block` | `hidden !important` | [reset.css](./css/reset.css) |
+| `template` | `none !important` | - | [reset.css](./css/reset.css) |
 
 `body[hidden]` is laid out while hidden, so fonts load and sizes can be measured. Remove `hidden` from `body` after `document.fonts.ready` resolves. A descendant with `visibility: visible` is shown even while `body` is hidden.
 
