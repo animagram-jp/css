@@ -1,4 +1,3 @@
-// --- channels ---
 export const CHANNEL = {
     accent_red: [255, 40, 0],
     accent_yellow: [250, 245, 0],
@@ -20,7 +19,6 @@ const CONTRAST_ENHANCED = 7;
 const CONTRAST_MINIMUM = 4.5;
 const CONTRAST_GRAPHICAL = 3;
 
-// --- Scheme ink/paper. more-contrast is the sRGB maximum; less-contrast the derived threshold. ---
 export const FAMILY = {
     light: {
         "light": {
@@ -52,7 +50,7 @@ export const FAMILY = {
     },
 };
 
-export const SOURCE_LIGHTNESS = 0.65;
+const SOURCE_LIGHTNESS = 0.65;
 
 const PAPER_MIX_PERCENT = 16;
 const EMPHASIS_MIX_PERCENT = 50;
@@ -163,8 +161,8 @@ function read_candidate(grid, index) {
         chroma: grid.chroma[index],
         hue: grid.hue,
         rgb: Array.from(grid.rgb.subarray(index * 3, index * 3 + 3)),
-        luminance: grid.luminance[index],
         exact: index === 0,
+        luminance: grid.luminance[index],
     };
 }
 
@@ -181,17 +179,25 @@ export function find_nearest_candidate(grid, accepts) {
     return nearest < 0 ? null : read_candidate(grid, nearest);
 }
 
+export function solve_emphasis(scheme_set, grid) {
+    const scheme_list = Object.values(scheme_set).map((scheme) => ({
+        text_contrast: scheme.text_contrast,
+        paper: calculate_relative_luminance(scheme.paper),
+        highlight_paper: calculate_relative_luminance(scheme.highlight_paper),
+    }));
+    return find_nearest_candidate(grid, (luminance) => scheme_list.every((scheme) => calculate_contrast(luminance, scheme.paper) >= scheme.text_contrast
+        && calculate_contrast(luminance, scheme.highlight_paper) >= CONTRAST_GRAPHICAL));
+}
+
 export function solve_family(scheme_set, grid) {
     const scheme_list = Object.values(scheme_set).map((scheme) => ({
         text_contrast: scheme.text_contrast,
         ink: calculate_relative_luminance(scheme.ink),
         paper: calculate_relative_luminance(scheme.paper),
-        highlight_paper: calculate_relative_luminance(scheme.highlight_paper),
     }));
     const every = (accepts) => (luminance) => scheme_list.every((scheme) => accepts(luminance, scheme));
 
-    const emphasis_ink = find_nearest_candidate(grid.emphasis, every((luminance, scheme) => calculate_contrast(luminance, scheme.paper) >= scheme.text_contrast
-        && calculate_contrast(luminance, scheme.highlight_paper) >= CONTRAST_GRAPHICAL));
+    const emphasis_ink = solve_emphasis(scheme_set, grid.emphasis);
     const success = find_nearest_candidate(grid.success, every((luminance, scheme) => calculate_contrast(luminance, scheme.paper) >= CONTRAST_GRAPHICAL
         && calculate_contrast(luminance, scheme.ink) >= CONTRAST_GRAPHICAL));
     const error = find_nearest_candidate(grid.error, every((luminance, scheme) => calculate_contrast(luminance, scheme.paper) >= CONTRAST_GRAPHICAL));
@@ -199,7 +205,6 @@ export function solve_family(scheme_set, grid) {
     return { emphasis_ink, success, error, visited };
 }
 
-// Requirements that must hold in EVERY scheme of the family.
 export function check_requirement(palette, scheme_set) {
     const missing = Object.entries(palette).filter(([, candidate]) => !candidate).map(([role]) => `${role}: NO SOLUTION`);
     if (missing.length) return missing;
@@ -252,4 +257,14 @@ export function format_color(candidate, source) {
     return candidate.exact
         ? source
         : `oklch(from ${source} ${candidate.lightness.toFixed(3)} ${candidate.chroma.toFixed(3)} h)`;
+}
+
+export function solve(hue) {
+    const source_rgb = find_vivid_rgb(SOURCE_LIGHTNESS, hue);
+    const grid = build_grid(source_rgb);
+    const source = `rgb(${source_rgb.join(" ")})`;
+    const light = solve_emphasis(FAMILY.light, grid);
+    const dark = solve_emphasis(FAMILY.dark, grid);
+    if (!light || !dark) return null;
+    return `light-dark(${format_color(light, source)}, ${format_color(dark, source)})`;
 }
