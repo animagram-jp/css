@@ -95,6 +95,7 @@ Override the `--color-*` properties on any scope to restyle in use.
 - :hover does not have any color difference in basic styles.
 - Empty cells mean as above.
 - `:disabled` includes `[aria-disabled="true"]`, `:user-invalid` includes `[aria-invalid="true"]`, and `:active` includes `[aria-pressed="true"]`.
+- `[aria-current]` other than `"false"` is bold, the same as the label of a checked `input[type="radio"][role="tab"]`.
 - `data-surround="transparent"` draws the border column with outline.
 
 | Style | Attribute | text | highlight | fill | border | backdrop |
