@@ -1,16 +1,20 @@
 on run argv
 	set pageURL to item 1 of argv
 	set outputPath to item 2 of argv
-	set loadDelay to (item 3 of argv) as number
-	set paperName to item 4 of argv
+	set paperName to item 3 of argv
 	set outputFolder to do shell script "dirname " & quoted form of outputPath
 	set outputName to do shell script "basename " & quoted form of outputPath & " .pdf"
 
 	tell application "Safari"
 		activate
 		make new document with properties {URL:pageURL}
+		repeat with attempt from 1 to 120
+			set loadState to do JavaScript "[location.href, document.readyState, document.fonts.status, Math.round(performance.now())].join(' ')" in document 1
+			if loadState starts with "http" and loadState contains " complete loaded " then exit repeat
+			delay 0.5
+		end repeat
+		log "load wait: attempt " & attempt & ", " & loadState
 	end tell
-	delay loadDelay
 
 	tell application "System Events"
 		tell process "Safari"

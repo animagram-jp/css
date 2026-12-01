@@ -35,7 +35,7 @@ compare.pyは関数定義のみを持つ。
 
 | 関数 | 内容 |
 |-|-|
-| `compare(root, targets, out, browser, threshold=64, tolerance=0.002, safari_delay=5, safari_paper="A4")` | rootを配信し、targets(rootからの相対パス)をbrowser(`firefox`または`safari`)で比較して、ターゲットごとのレポートのリストを返す。画像はoutに置く。 |
+| `compare(root, targets, out, browser, threshold=64, tolerance=0.002, safari_paper="A4")` | rootを配信し、targets(rootからの相対パス)をbrowser(`firefox`または`safari`)で比較して、ターゲットごとのレポートのリストを返す。画像はoutに置く。 |
 | `write_index(out, reports)` | outに、全ターゲットの画像と差分を並べたindex.htmlを書く。 |
 
 HTTPサーバーとWebDriverは空きポートで起動する。依存はnumpy, pillow, pypdfium2, scipy。
@@ -76,5 +76,6 @@ safaridriver は WebDriver の Print コマンドを持たないため、PDF は
 
 - システム設定でターミナル(CI では実行プロセス)にアクセシビリティ権限が必要。
 - `sudo safaridriver --enable` が必要。
+- Safariの「Apple EventsからのJavaScriptを許可」が必要。ページの読み込み完了を`document.readyState`と`document.fonts.status`で判定する。
 - ダイアログの要素名は英語 UI を前提とする。
 - Safari のウィンドウは画面サイズを超えられないため、viewer で画面に収まりきらないページは検出されない。

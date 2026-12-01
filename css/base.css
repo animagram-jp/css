@@ -264,6 +264,10 @@
         font-variation-settings: initial; /* per kiso.css:194 */
     }
 
+    :where([aria-current]:not([aria-current="false"])) {
+        font-weight: bold;
+    }
+
     /* --- forced-color --- */
     
     @media (forced-colors: active) {
