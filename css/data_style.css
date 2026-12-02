@@ -248,6 +248,10 @@
         z-index:        1;
     }
 
+    [readonly][tabindex="-1"]:focus-visible {
+        outline-style: none;
+    }
+
     /* --- hover --- */
 
     :where(
