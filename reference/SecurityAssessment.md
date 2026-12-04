@@ -1,9 +1,7 @@
-# Security Assessment
-
 The most likely and the most impactful security problems of this software, and how each is handled.
 Review this document before each release, together with the [quality checklist](https://github.com/animagram-jp/.github/blob/main/quality_checklist/README.md).
 
-## Scope
+# Scope
 
 | Item | Content |
 |-|-|
@@ -12,7 +10,7 @@ Review this document before each release, together with the [quality checklist](
 | Tool | `reference/*.mjs` and their npm packages (validation, accessibility test). They run in development and CI only. |
 | Pipeline | `.github/workflows/`. |
 
-## Actor
+# Actor
 
 | Actor | Trust | Action |
 |-|-|-|
@@ -21,7 +19,7 @@ Review this document before each release, together with the [quality checklist](
 | Maintainer | Trusted. | Edits the files, runs the tools, tags a release. |
 | Pipeline | Trusted. | Validates, tests and deploys the demo, and attaches `animagram_css.css` to a draft release. |
 
-## Problem
+# Problem
 
 | Problem | Likelihood | Impact | Handling |
 |-|-|-|-|
