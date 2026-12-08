@@ -101,8 +101,7 @@
 
     /* preformatted text - use only for this feature */
     pre {
-        all: revert;
-        box-sizing: border-box;
+        white-space: revert;
     }
 
     b, strong { /* per tailwind-preflight.css:98-105 */
