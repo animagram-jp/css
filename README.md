@@ -32,12 +32,14 @@ Use the library in either way:
 
 Common layer files are as follows:
 
-1. [reset.css(@layer css.reset)](./css/reset.css): 1st layer to unset all.
-2. [base.css(@layer css.base)](./css/base.css): 2nd layer defining defaults of all custom parameters.
-3. [data_style.css(@layer css.data_style)](./css/data_style.css): 3rd layer defining data-surround and data-style attributes.
-4. [data_size.css(@layer css.data_size)](./css/data_size.css): 4th layer defining data-size attribute.
-5. [data_sign.css(@layer css.data_sign)](./css/data_sign.css): 5th layer defining data-sign and data-facet attributes.
-6. [data_union.css(@layer css.data_union)](./css/data_union.css): 6th layer defining data-union attribute: removes the gap between adjacent controls and squares their shared corners.
+| Order | Filename | Content |
+|-|-|-|
+| 1 | [reset.css](./css/reset.css) | Unsets all. |
+| 2 | [base.css](./css/base.css) | Defaults of all custom parameters. |
+| 3 | [data_style.css](./css/data_style.css) | `data-surround` and `data-style` attributes. |
+| 4 | [data_size.css](./css/data_size.css) | `data-size` attribute. |
+| 5 | [data_sign.css](./css/data_sign.css) | `data-sign` and `data-facet` attributes. |
+| 6 | [data_union.css](./css/data_union.css) | `data-union` attribute: joins adjacent controls. |
 
 # Hidden
 
