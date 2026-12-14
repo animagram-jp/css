@@ -19,11 +19,10 @@
 
 @media screen and (min-width: 210mm) {
     :root[data-print] {
-        --page-margin-block: 15mm;
-
         & body {
             margin-inline:   auto;
             max-inline-size: 210mm;
+            padding-block:   15mm;
             padding-inline:  15mm;
         }
     }
