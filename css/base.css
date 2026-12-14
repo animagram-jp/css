@@ -204,8 +204,6 @@
         --mm:           calc(72 / 25.4 * var(--pt));
         --device-pixel: 1px;
 
-        --page-margin-block: 0;
-
         font-family: var(--font-family-sans-serif);
     }
 
@@ -234,10 +232,6 @@
             --lg-border-width:  max(var(--device-pixel), round(nearest, calc(1.75 * var(--pt)), var(--device-pixel)));
             --xl-border-width:  max(var(--device-pixel), round(nearest, calc(1.75 * var(--pt)), var(--device-pixel)));
             --2xl-border-width: max(var(--device-pixel), round(nearest, calc(1.75 * var(--pt)), var(--device-pixel)));
-        }
-
-        :root[data-print] body {
-            padding-block:    var(--page-margin-block);
         }
     }
 
