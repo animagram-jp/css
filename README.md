@@ -27,7 +27,7 @@ Rendering requires Baseline 2024 features: `@layer`, `:has()`, `light-dark()`, `
 
 Use the library in either way:
 
-- Link `animagram_css.css` attached to each [release](https://github.com/animagram-jp/css/releases). It declares the `@layer` order first and contains every layer.
+- Link `animagram_css.css` of the npm package [@animagram/css](https://www.npmjs.com/package/@animagram/css). It declares the `@layer` order first and contains every layer.
 - Link the files individually, and declare the `@layer` order of import.css yourself. Include the layers named in each `dependency` comment of the layers you use.
 
 Common layer files are as follows:
