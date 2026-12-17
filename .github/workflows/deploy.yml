@@ -142,30 +142,36 @@ jobs:
               id: "deployment"
               uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-    deploy-release:
+    deploy-npm:
         needs: build
         if: github.ref_type == 'tag'
         runs-on: ubuntu-latest
         permissions:
-            contents: write
+            contents: read
+            id-token: write
         steps:
-            - name: "download animagram_css"
-              uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+            - name: "git checkout"
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
-                  name: "animagram_css"
+                  persist-credentials: false
 
-            - name: "attach animagram_css.css to the draft release"
+            - name: "setup node"
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: "lts/*"
+                  registry-url: "https://registry.npmjs.org"
+
+            - name: "verify package version matches the tag"
+              working-directory: "reference"
               env:
-                  GH_TOKEN: ${{ github.token }}
                   TAG: ${{ github.ref_name }}
               run: |
-                  draft="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null || true)"
-                  case "$draft" in
-                      true)
-                          gh release upload "$TAG" animagram_css.css --clobber --repo "$GITHUB_REPOSITORY" ;;
-                      false)
-                          echo "::error::release $TAG is already published"
-                          exit 1 ;;
-                      *)
-                          gh release create "$TAG" animagram_css.css --draft --verify-tag --generate-notes --repo "$GITHUB_REPOSITORY" ;;
-                  esac
+                  version="$(node -p "require('./package.json').version")"
+                  if [ "$version" != "$TAG" ]; then
+                      echo "::error::package.json version $version does not match tag $TAG"
+                      exit 1
+                  fi
+
+            - name: "npm publish"
+              working-directory: "reference"
+              run: npm publish

@@ -123,6 +123,10 @@
         font-size: smaller;
     }
 
+    del, ins, s, u {
+        text-decoration-line: revert;
+    }
+
     sub, sup { /* per tailwind-preflight.css:142-160 */
         font-size: 0.75em;
         line-height: 0;
