@@ -1,6 +1,6 @@
 {
   "name": "@animagram/css",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Universal Design (variants included) system and CSS implementations.",
   "license": "Apache-2.0",
   "repository": {
