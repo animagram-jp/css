@@ -1,4 +1,4 @@
-name: "Print"
+name: "print"
 
 on:
     workflow_dispatch:

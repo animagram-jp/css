@@ -1,22 +1,22 @@
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/" # .github/workflows/*.yml
-    schedule:
-      interval: "weekly"
-    commit-message:
-      prefix: "update(dependency)"
-    groups:
-      github-actions:
-        patterns:
-          - "*"
-  - package-ecosystem: "npm"
-    directory: "/reference"
-    schedule:
-      interval: "weekly"
-    commit-message:
-      prefix: "update(dependency)"
-    groups:
-      npm:
-        patterns:
-          - "*"
+    - package-ecosystem: "github-actions"
+      directory: "/" # .github/workflows/*.yml
+      schedule:
+          interval: "weekly"
+      commit-message:
+          prefix: "update(dependency)"
+      groups:
+          github-actions:
+              patterns:
+                  - "*"
+    - package-ecosystem: "npm"
+      directory: "/reference"
+      schedule:
+          interval: "weekly"
+      commit-message:
+          prefix: "update(dependency)"
+      groups:
+          npm:
+              patterns:
+                  - "*"
