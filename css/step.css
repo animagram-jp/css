@@ -5,10 +5,10 @@
 
 /*  Usage:
 
-    <label>
+    <label for="">
         <span></span>
         <button type="button" data-sign="minus"></button>
-        <input type="text" inputmode="numeric" role="spinbutton">
+        <input id="" type="text" inputmode="numeric" role="spinbutton">
         <button type="button" data-sign="plus"></button></label>
 
     <label>

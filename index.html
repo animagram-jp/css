@@ -648,10 +648,10 @@
             <section>
                 <h2>Step</h2>
                 <section data-sign="rule">
-                    <label data-union="inline">
+                    <label data-union="inline" for="step-inline">
                         <span>inline</span>
                         <button tabindex="-1" type="button" aria-label="decrement" data-sign="minus"></button>
-                        <input inputmode="numeric" pattern="[0-9]*" role="spinbutton" size="4" type="text" value="10">
+                        <input id="step-inline" inputmode="numeric" pattern="[0-9]*" role="spinbutton" size="4" type="text" value="10">
                         <button tabindex="-1" type="button" aria-label="increment" data-sign="plus"></button></label>
                     <label data-union="inline">
                         <span>block</span>
@@ -1679,10 +1679,10 @@
         <section id="toast" data-type="toast">
             <output id="toast_output" hidden>
                 <span id="toast_output_span">span:</span>
-                <p id="toast_output_p">(fill)</p></output>
+                <span id="toast_output_text">(fill)</span></output>
             <button id="toast_button" hidden type="button" data-sign="x" data-size="2xl" data-surround="outline" onclick="js_fn.hide_toast(this.closest('button'))">
                 <span id="toast_button_span">span:</span>
-                <p id="toast_button_p">outline, 2xl</p></button></section>
+                <span id="toast_button_text">outline, 2xl</span></button></section>
     </main>
 
 </body></html>

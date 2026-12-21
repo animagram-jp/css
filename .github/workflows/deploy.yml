@@ -1,4 +1,4 @@
-name: "Deploy"
+name: "deploy"
 
 on:
     push:
@@ -10,7 +10,6 @@ permissions:
 
 concurrency:
     group: "deploy"
-    cancel-in-progress: false
 
 jobs:
     reuse:
@@ -104,7 +103,7 @@ jobs:
                   name: "animagram_css"
                   path: "target/animagram_css.css"
 
-    build-pages:
+    build_pages:
         needs: build
         runs-on: ubuntu-latest
         steps:
@@ -124,11 +123,10 @@ jobs:
               with:
                   path: "."
 
-    deploy-pages:
-        needs: build-pages
+    deploy_pages:
+        needs: build_pages
         runs-on: ubuntu-latest
         permissions:
-            contents: read
             pages: write
             id-token: write
         environment:
@@ -142,7 +140,7 @@ jobs:
               id: "deployment"
               uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-    deploy-npm:
+    deploy_npm:
         needs: build
         if: github.ref_type == 'tag'
         runs-on: ubuntu-latest
