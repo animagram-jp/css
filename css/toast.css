@@ -8,10 +8,10 @@
     <section data-type="toast" aria-live="polite" aria-atomic="true">
         <output>
             <span></span>
-            <p></p></output>
+            <span></span></output>
         <button data-sign="x">
             <span></span>
-            <p></p></button></section>
+            <span></span></button></section>
 
     The number of [data-type="toast"]'s children means the maximum number of toasts that can be displayed simultaneously.
     Also see reference/init.js.
@@ -37,10 +37,6 @@
         opacity:         0;
         pointer-events:  none;
         translate:       1.5rem 0;
-    }
-
-    [data-type="toast"] > * > p {
-        display: inline;
     }
 
     /*  a clickable slot carries its sign itself rather than holding a button:
