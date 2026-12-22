@@ -11,10 +11,10 @@
     <input type="text" inputmode="numeric" maxlength="2" pattern="0?[1-9]|1[0-2]" size="2">
     <input type="text" inputmode="numeric" maxlength="2" pattern="0?[1-9]|[12][0-9]|3[01]" size="2">
 
-    <label>
+    <label data-axis="block | inline">
         <span></span>
-        <input type="password">
-        <input type="checkbox"></label>
+        <input type="password" id="">
+        <input type="checkbox" aria-controls=""></label>
 
     <fieldset data-axis="block | inline">
         <legend>
@@ -91,6 +91,38 @@
 
     input[inputmode="numeric"] {
         text-align: right;
+    }
+
+    label[data-axis="block"]:not([data-union]) {
+        display:               inline grid;
+        column-gap:            0;
+        grid-template-columns: auto 1fr;
+        justify-items:         start;
+    }
+
+    label[data-axis="block"]:not([data-union]):has(> :is(button, output, [data-step])) {
+        column-gap:            var(--border-radius);
+        grid-template-columns: repeat(3, auto) 1fr;
+    }
+
+    label[data-axis="block"]:not([data-union]) > :is(span:first-child, [role="alert"], textarea ~ span) {
+        grid-column: 1 / -1;
+    }
+
+    label[data-axis="block"]:not([data-union]) > span:first-child {
+        padding-block-end: var(--border-radius);
+    }
+
+    label[data-axis="block"]:not([data-union]):has(> select:nth-child(2))::after,
+    label[data-axis="block"]:not([data-union]) > input:nth-child(2):not([type="checkbox"]) ~ input[aria-controls] {
+        grid-column: 1 / 2;
+        grid-row:    2 / 3;
+    }
+
+    label[data-axis="block"]:not([data-union]):has(> select:nth-child(3))::after,
+    label[data-axis="block"]:not([data-union]) > input:nth-child(3):not([type="checkbox"]) ~ input[aria-controls] {
+        grid-column: 1 / 2;
+        grid-row:    3 / 4;
     }
 
     /* === password === */

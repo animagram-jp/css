@@ -17,16 +17,6 @@
         display: inline flow;
     }
 
-    /* label[data-axis="block"] */
-
-    label:has(> input[type="checkbox"][role="switch"])[data-axis="block"] {
-        display: inline flow-root;
-    }
-    label:has(> input[type="checkbox"][role="switch"])[data-axis="block"] > *:first-child {
-        display:           block;
-        padding-block-end: var(--border-radius);
-    }
-
     label > input[type="checkbox"][role="switch"] {
         background-color: var(--color-ink-mix);
     }

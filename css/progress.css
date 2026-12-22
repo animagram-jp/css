@@ -19,17 +19,6 @@
 */
 @layer css.progress {
 
-    /* === layout === */
-
-    label:has(> progress)[data-axis="block"] {
-        display: inline flow-root;
-    }
-
-    label:has(> progress)[data-axis="block"] > *:first-child {
-        display:           block;
-        padding-block-end: var(--border-radius);
-    }
-
     /* === track === */
 
     progress {
