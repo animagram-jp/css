@@ -171,6 +171,13 @@ table[data-print] {
     display: inline-grid;
 }
 
+:where(
+    fieldset:not([data-union]),
+    fieldset > label:has(> :is([type="radio"], [type="checkbox"]:not([role="switch"], [aria-controls])))
+) {
+    gap: 0.5rem;
+}
+
 @container (inline-size < 48rem) {
     fieldset[data-axis="inline"]:has(> label > input:is([type="radio"], [type="checkbox"]:not([role="switch"], [aria-controls]))) {
         grid-template-columns: none;

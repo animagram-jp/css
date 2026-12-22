@@ -17,19 +17,6 @@
         display: inline flow;
     }
 
-    /* label[data-axis="block"] */
-
-    label:has(> input[type="checkbox"][role="switch"])[data-axis="block"] {
-        display: inline flow-root;
-    }
-    label:has(> input[type="checkbox"][role="switch"])[data-axis="block"] > *:first-child {
-        display:        block;
-        border-radius:  var(--border-radius);
-        border-width:   var(--border-width);
-        padding-bottom: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
-        text-align:     center;
-    }
-
     label > input[type="checkbox"][role="switch"] {
         background-color: var(--color-ink-mix);
     }

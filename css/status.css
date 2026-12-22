@@ -12,7 +12,8 @@
     <input type="text" aria-invalid="true">
 
     <label>
-        <p role="alert"><strong>Error:</strong></p>
+        <span></span>
+        <span role="alert"><strong>Error:</strong></span>
         <input type="text" aria-invalid="true"></label>
 
     <section role="alert">
@@ -31,9 +32,8 @@
     /* === color, layout === */
 
     :where(:is([role="alert"], [role="status"]):not([data-surround], [data-style], [data-type="toast"] > *, [data-sign])) {
-        border-radius:    0;
-        border-style:     solid;
-        margin-block-end: var(--border-width);
+        border-radius: 0;
+        border-style:  solid;
     }
 
     :where([role="alert"]:not([data-surround], [data-style], [data-type="toast"] > *, [data-sign])) {

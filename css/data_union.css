@@ -44,6 +44,10 @@
         <input>
         <select></select>
         <button></button></label>
+
+    <label data-axis="block | inline">
+        <span></span>
+        <input></label>
 */
 @layer css.data_union {
 
@@ -111,6 +115,26 @@
         ) {
             flex-grow: 1;
         }
+    }
+
+    label[data-axis="block"]:not([data-union]) {
+        display:               inline grid;
+        column-gap:            0;
+        grid-template-columns: auto 1fr;
+        justify-items:         start;
+    }
+
+    label[data-axis="block"]:not([data-union]):has(> :is(button, output, [data-step])) {
+        column-gap:            var(--border-radius);
+        grid-template-columns: repeat(3, auto) 1fr;
+    }
+
+    label[data-axis="block"]:not([data-union]) > :is(span:first-child, [role="alert"], textarea ~ span) {
+        grid-column: 1 / -1;
+    }
+
+    label[data-axis="block"]:not([data-union]) > span:first-child {
+        padding-block-end: var(--border-radius);
     }
 
     label:not([data-surround="fill"]):has(> :where(

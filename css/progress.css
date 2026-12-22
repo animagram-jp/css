@@ -1,0 +1,95 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Andyou <andyou@animagram.jp>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*  Usage:
+
+    <progress max="" value=""></progress>
+
+    <progress></progress>
+
+    <label>
+        <span></span>
+        <progress max="" value=""></progress></label>
+
+    <label data-axis="block">
+        <span></span>
+        <progress max="" value=""></progress></label>
+*/
+@layer css.progress {
+
+    /* === track === */
+
+    progress {
+        vertical-align: middle;
+    }
+
+    progress:is([value="0"], :indeterminate) {
+        background-color: var(--color-ink-mix);
+    }
+
+    progress::-webkit-progress-bar {
+        background-color: transparent;
+    }
+
+    /* --- size --- */
+
+    progress {
+        block-size:    var(--box-height);
+        clip-path:     inset(calc((var(--box-height) - var(--line-height)) / 2) 0 round var(--border-radius));
+        padding-block: calc((var(--box-height) - var(--line-height)) / 2);
+    }
+
+    /* === value === */
+
+    /* --- value: webkit, blink --- */
+
+    progress::-webkit-progress-value {
+        background-color: var(--color-emphasis-ink);
+        outline-color:    var(--color-ink-mix);
+        outline-offset:   var(--border-width);
+        outline-style:    solid;
+        outline-width:    100vmax;
+    }
+
+    /* --- value: gecko --- */
+
+    progress::-moz-progress-bar {
+        background-color: var(--color-emphasis-ink);
+        outline-color:    var(--color-ink-mix);
+        outline-offset:   var(--border-width);
+        outline-style:    solid;
+        outline-width:    100vmax;
+    }
+
+    /* === [value="0"], :indeterminate === */
+
+    progress:is([value="0"], :indeterminate)::-webkit-progress-value {
+        background-color: transparent;
+        outline-style:    none;
+    }
+    progress:is([value="0"], :indeterminate)::-moz-progress-bar {
+        background-color: transparent;
+        outline-style:    none;
+    }
+
+    /* === forced-colors === */
+
+    @media (forced-colors: active) {
+        progress {
+            forced-color-adjust: none;
+        }
+        progress:is([value="0"], :indeterminate) {
+            background-color: CanvasText;
+        }
+        progress:not([value="0"], :indeterminate)::-webkit-progress-value {
+            background:    linear-gradient(Highlight, Highlight), Canvas;
+            outline-color: CanvasText;
+        }
+        progress:not([value="0"], :indeterminate)::-moz-progress-bar {
+            background:    linear-gradient(Highlight, Highlight), Canvas;
+            outline-color: CanvasText;
+        }
+    }
+}

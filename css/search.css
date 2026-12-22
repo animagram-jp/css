@@ -8,6 +8,10 @@
     <label>
         <input type="search"></label>
 
+    <label data-axis="block | inline">
+        <span></span>
+        <input type="search"></label>
+
     <search>
         <span></span>
         <label>
@@ -166,5 +170,34 @@
 
     label > input[type="search"] {
         padding-inline-start: calc(var(--box-height) * 0.75);
+    }
+
+    label:not([data-axis="block"], [data-union="block"]):has(> input[type="search"]:is(:nth-child(2), :nth-child(3))) {
+        display:        inline grid;
+        grid-auto-flow: column;
+    }
+
+    label:not([data-axis="block"], [data-union="block"]):has(> input[type="search"]:nth-child(2))::before,
+    label:not([data-axis="block"], [data-union="block"]):has(> input[type="search"]:nth-child(2))::after {
+        grid-column: 2 / 3;
+        grid-row:    1 / 2;
+    }
+
+    label:not([data-axis="block"], [data-union="block"]):has(> input[type="search"]:nth-child(3))::before,
+    label:not([data-axis="block"], [data-union="block"]):has(> input[type="search"]:nth-child(3))::after {
+        grid-column: 3 / 4;
+        grid-row:    1 / 2;
+    }
+
+    label[data-axis="block"]:not([data-union]):has(> input[type="search"]:nth-child(2))::before,
+    label[data-axis="block"]:not([data-union]):has(> input[type="search"]:nth-child(2))::after {
+        grid-column: 1 / 2;
+        grid-row:    2 / 3;
+    }
+
+    label[data-axis="block"]:not([data-union]):has(> input[type="search"]:nth-child(3))::before,
+    label[data-axis="block"]:not([data-union]):has(> input[type="search"]:nth-child(3))::after {
+        grid-column: 1 / 2;
+        grid-row:    3 / 4;
     }
 }

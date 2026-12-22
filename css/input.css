@@ -11,10 +11,10 @@
     <input type="text" inputmode="numeric" maxlength="2" pattern="0?[1-9]|1[0-2]" size="2">
     <input type="text" inputmode="numeric" maxlength="2" pattern="0?[1-9]|[12][0-9]|3[01]" size="2">
 
-    <label>
+    <label data-axis="block | inline">
         <span></span>
-        <input type="password">
-        <input type="checkbox"></label>
+        <input type="password" id="">
+        <input type="checkbox" aria-controls=""></label>
 
     <fieldset data-axis="block | inline">
         <legend>
@@ -93,6 +93,18 @@
         text-align: right;
     }
 
+    label[data-axis="block"]:not([data-union]):has(> select:nth-child(2))::after,
+    label[data-axis="block"]:not([data-union]) > input:nth-child(2):not([type="checkbox"]) ~ input[aria-controls] {
+        grid-column: 1 / 2;
+        grid-row:    2 / 3;
+    }
+
+    label[data-axis="block"]:not([data-union]):has(> select:nth-child(3))::after,
+    label[data-axis="block"]:not([data-union]) > input:nth-child(3):not([type="checkbox"]) ~ input[aria-controls] {
+        grid-column: 1 / 2;
+        grid-row:    3 / 4;
+    }
+
     /* === password === */
 
     input[type="password"]::-ms-reveal {
@@ -151,7 +163,6 @@
         &:not([data-union]) {
             border:  none;
             display: grid;
-            gap:     0.5rem;
         }
 
         /* --- data-axis="inline" ---
@@ -210,7 +221,6 @@
         & > label:has(> input:is([type="radio"], [type="checkbox"]:not([role="switch"], [aria-controls]))) {
             display:         inline-flex;
             align-items:     center;
-            gap:             0.5rem;
             justify-content: space-between;
         }
         &:not([data-union]) > label:has(> input:is([type="radio"], [type="checkbox"]:not([role="switch"], [aria-controls]))) {
