@@ -167,4 +167,16 @@
     label > input[type="search"] {
         padding-inline-start: calc(var(--box-height) * 0.75);
     }
+
+    label[data-axis="block"]:not([data-union]):has(> input[type="search"]:nth-child(2))::before,
+    label[data-axis="block"]:not([data-union]):has(> input[type="search"]:nth-child(2))::after {
+        grid-column: 1 / 2;
+        grid-row:    2 / 3;
+    }
+
+    label[data-axis="block"]:not([data-union]):has(> input[type="search"]:nth-child(3))::before,
+    label[data-axis="block"]:not([data-union]):has(> input[type="search"]:nth-child(3))::after {
+        grid-column: 1 / 2;
+        grid-row:    3 / 4;
+    }
 }
