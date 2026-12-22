@@ -229,7 +229,7 @@ Direction in which a component lays its parts out. Both `block` and `inline` are
 |-|-|-|
 | `hgroup` | `block` | [heading.css](./css/heading.css) |
 | `fieldset` (with `label > input[type="radio"]` or `label > input[type="checkbox"]`) | `block` | [input.css](./css/input.css) |
-| `label` | `inline` | [toggle.css](./css/toggle.css) |
+| `label` (with `input[role="switch"]` or `progress`) | `inline` | [toggle.css](./css/toggle.css), [progress.css](./css/progress.css) |
 
 ## data-union
 

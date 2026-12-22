@@ -23,11 +23,8 @@
         display: inline flow-root;
     }
     label:has(> input[type="checkbox"][role="switch"])[data-axis="block"] > *:first-child {
-        display:        block;
-        border-radius:  var(--border-radius);
-        border-width:   var(--border-width);
-        padding-bottom: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
-        text-align:     center;
+        display:           block;
+        padding-block-end: var(--border-radius);
     }
 
     label > input[type="checkbox"][role="switch"] {

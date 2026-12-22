@@ -151,7 +151,6 @@
         &:not([data-union]) {
             border:  none;
             display: grid;
-            gap:     0.5rem;
         }
 
         /* --- data-axis="inline" ---
@@ -210,7 +209,6 @@
         & > label:has(> input:is([type="radio"], [type="checkbox"]:not([role="switch"], [aria-controls]))) {
             display:         inline-flex;
             align-items:     center;
-            gap:             0.5rem;
             justify-content: space-between;
         }
         &:not([data-union]) > label:has(> input:is([type="radio"], [type="checkbox"]:not([role="switch"], [aria-controls]))) {

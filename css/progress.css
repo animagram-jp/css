@@ -12,23 +12,22 @@
     <label>
         <span></span>
         <progress max="" value=""></progress></label>
+
+    <label data-axis="block">
+        <span></span>
+        <progress max="" value=""></progress></label>
 */
 @layer css.progress {
 
     /* === layout === */
 
-    label:has(> progress) {
-        align-items: center;
-        column-gap:  var(--border-radius);
-        display:     flex;
+    label:has(> progress)[data-axis="block"] {
+        display: inline flow-root;
     }
 
-    label > progress {
-        flex-grow: 1;
-    }
-
-    :not(label) > progress {
-        inline-size: 100%;
+    label:has(> progress)[data-axis="block"] > *:first-child {
+        display:           block;
+        padding-block-end: var(--border-radius);
     }
 
     /* === track === */
