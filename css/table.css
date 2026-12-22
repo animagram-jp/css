@@ -12,8 +12,8 @@
                 <th scope="col"></th></tr></thead>
         <tbody>
             <tr>
-                <th scope="row"></th>
-                <td></td></tr></tbody>
+                <th scope="row" rowspan="2 | 3 | 4 | 5 | 6 | 7 | 8 | 9"></th>
+                <td colspan="2 | 3 | 4 | 5 | 6 | 7 | 8 | 9"></td></tr></tbody>
         <tfoot>
             <tr>
                 <td></td></tr></tfoot></table>
@@ -37,11 +37,11 @@
 @layer css.table {
     table {
         max-inline-size: 100%;
-    }
 
-    table :where(td, th) {
-        text-align:     start;
-        vertical-align: baseline;
+        & :where(td, th) {
+            text-align:     start;
+            vertical-align: baseline;
+        }
     }
 
     /* --- size --- */
@@ -50,37 +50,39 @@
         padding-block:  calc((var(--box-height) - var(--line-height)) / 2);
         padding-inline: var(--border-radius);
     }
-    table :where(td, th):has(> :is(
-        input:is(
-            [type="text"],
-            [type="email"],
-            [type="password"],
-            [type="search"],
-            [type="url"],
-            [type="tel"],
-            [type="number"]
-        ),
-        select,
-        textarea
-    )[data-surround="transparent"]) {
-        padding: 0;
-    }
-    table :where(td, th) > :where(
-        input:is(
-            [type="text"],
-            [type="email"],
-            [type="password"],
-            [type="search"],
-            [type="url"],
-            [type="tel"],
-            [type="number"]
-        ),
-        select,
-        textarea
-    )[data-surround="transparent"] {
-        display:     block;
-        inline-size: 100%;
-        min-height:  0;
+    table :where(td, th) {
+        &:has(> :is(
+            input:is(
+                [type="text"],
+                [type="email"],
+                [type="password"],
+                [type="search"],
+                [type="url"],
+                [type="tel"],
+                [type="number"]
+            ),
+            select,
+            textarea
+        )[data-surround="transparent"]) {
+            padding: 0;
+        }
+        & > :where(
+            input:is(
+                [type="text"],
+                [type="email"],
+                [type="password"],
+                [type="search"],
+                [type="url"],
+                [type="tel"],
+                [type="number"]
+            ),
+            select,
+            textarea
+        )[data-surround="transparent"] {
+            display:     block;
+            inline-size: 100%;
+            min-height:  0;
+        }
     }
     table:where([data-size]) caption {
         font-size: var(--font-size);
@@ -88,105 +90,122 @@
 
     /* === data-border === */
 
-    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *)):where(:not([data-border]), [data-border="sectioned"]) thead tr:last-of-type :where(td, th) {
-        border-block-end:  var(--border-width) solid var(--color-ink);
-        padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *)) {
+        &:where(:not([data-border]), [data-border="sectioned"], [data-border="booktabs"]) {
+            & thead tr:last-of-type :where(td, th),
+            & thead :where(
+                tr:nth-last-of-type(2) > [rowspan="2"],
+                tr:nth-last-of-type(3) > [rowspan="3"],
+                tr:nth-last-of-type(4) > [rowspan="4"],
+                tr:nth-last-of-type(5) > [rowspan="5"],
+                tr:nth-last-of-type(6) > [rowspan="6"],
+                tr:nth-last-of-type(7) > [rowspan="7"],
+                tr:nth-last-of-type(8) > [rowspan="8"],
+                tr:nth-last-of-type(9) > [rowspan="9"]
+            ) {
+                border-block-end:  var(--border-width) solid var(--color-ink);
+                padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
 
-        & > :where(
-            input:is(
-                [type="text"],
-                [type="email"],
-                [type="password"],
-                [type="search"],
-                [type="url"],
-                [type="tel"],
-                [type="number"]
-            ),
-            select,
-            textarea
-        )[data-surround="transparent"] {
-            padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+                & > :where(
+                    input:is(
+                        [type="text"],
+                        [type="email"],
+                        [type="password"],
+                        [type="search"],
+                        [type="url"],
+                        [type="tel"],
+                        [type="number"]
+                    ),
+                    select,
+                    textarea
+                )[data-surround="transparent"] {
+                    padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+                }
+            }
         }
-    }
 
-    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *)):where(:not([data-border]), [data-border="sectioned"]) tbody th[scope="row"] {
-        border-inline-end: var(--border-width) solid var(--color-ink);
-    }
+        &:where(:not([data-border]), [data-border="sectioned"]) {
+            & tbody th[scope="row"] {
+                border-inline-end: var(--border-width) solid var(--color-ink);
+            }
 
-    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *)):where(:not([data-border]), [data-border="sectioned"]) tfoot tr:first-of-type :where(td, th) {
-        border-block-start:  var(--border-width) solid var(--color-ink);
-        padding-block-start: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+            & tfoot tr:first-of-type :where(td, th) {
+                border-block-start:  var(--border-width) solid var(--color-ink);
+                padding-block-start: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
 
-        & > :where(
-            input:is(
-                [type="text"],
-                [type="email"],
-                [type="password"],
-                [type="search"],
-                [type="url"],
-                [type="tel"],
-                [type="number"]
-            ),
-            select,
-            textarea
-        )[data-surround="transparent"] {
-            padding-block-start: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+                & > :where(
+                    input:is(
+                        [type="text"],
+                        [type="email"],
+                        [type="password"],
+                        [type="search"],
+                        [type="url"],
+                        [type="tel"],
+                        [type="number"]
+                    ),
+                    select,
+                    textarea
+                )[data-surround="transparent"] {
+                    padding-block-start: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+                }
+            }
         }
-    }
 
-    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *))[data-border="grid"] {
-        border-block-start:  var(--border-width) solid var(--color-ink);
-        border-inline-start: var(--border-width) solid var(--color-ink);
-    }
-    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *))[data-border="grid"] :where(td, th) {
-        border-block-end:  var(--border-width) solid var(--color-ink-mix);
-        border-inline-end: var(--border-width) solid var(--color-ink-mix);
-        padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+        &[data-border="grid"] {
+            border-block-start:  var(--border-width) solid var(--color-ink);
+            border-inline-start: var(--border-width) solid var(--color-ink);
 
-        & > :where(
-            input:is(
-                [type="text"],
-                [type="email"],
-                [type="password"],
-                [type="search"],
-                [type="url"],
-                [type="tel"],
-                [type="number"]
-            ),
-            select,
-            textarea
-        )[data-surround="transparent"] {
-            padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+            & :where(td, th) {
+                border-block-end:  var(--border-width) solid var(--color-ink-mix);
+                border-inline-end: var(--border-width) solid var(--color-ink-mix);
+                padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+
+                & > :where(
+                    input:is(
+                        [type="text"],
+                        [type="email"],
+                        [type="password"],
+                        [type="search"],
+                        [type="url"],
+                        [type="tel"],
+                        [type="number"]
+                    ),
+                    select,
+                    textarea
+                )[data-surround="transparent"] {
+                    padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+                }
+            }
+            & tr:last-child :where(td, th),
+            & :where(
+                tr:nth-last-child(2) > [rowspan="2"],
+                tr:nth-last-child(3) > [rowspan="3"],
+                tr:nth-last-child(4) > [rowspan="4"],
+                tr:nth-last-child(5) > [rowspan="5"],
+                tr:nth-last-child(6) > [rowspan="6"],
+                tr:nth-last-child(7) > [rowspan="7"],
+                tr:nth-last-child(8) > [rowspan="8"],
+                tr:nth-last-child(9) > [rowspan="9"]
+            ) {
+                border-block-end-color: var(--color-ink);
+            }
+            & :where(td, th):last-child {
+                border-inline-end-color: var(--color-ink);
+            }
+            & tr:has(> [rowspan]:not([rowspan="1"]):last-child) + tr > :last-child,
+            & tr:has(> [rowspan]:not([rowspan="1"], [rowspan="2"]):last-child) + tr + tr > :last-child,
+            & tr:has(> [rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"]):last-child) + tr + tr + tr > :last-child,
+            & tr:has(> [rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"]):last-child) + tr + tr + tr + tr > :last-child,
+            & tr:has(> [rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"]):last-child) + tr + tr + tr + tr + tr > :last-child,
+            & tr:has(> [rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"]):last-child) + tr + tr + tr + tr + tr + tr > :last-child,
+            & tr:has(> [rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"]):last-child) + tr + tr + tr + tr + tr + tr + tr > :last-child,
+            & tr:has(> [rowspan]:not([rowspan="1"], [rowspan="2"], [rowspan="3"], [rowspan="4"], [rowspan="5"], [rowspan="6"], [rowspan="7"], [rowspan="8"]):last-child) + tr + tr + tr + tr + tr + tr + tr + tr > :last-child {
+                border-inline-end-color: var(--color-ink-mix);
+            }
         }
-    }
-    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *))[data-border="grid"] tr:last-child :where(td, th) {
-        border-block-end-color: var(--color-ink);
-    }
-    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *))[data-border="grid"] :where(td, th):last-child {
-        border-inline-end-color: var(--color-ink);
-    }
 
-    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *))[data-border="booktabs"] {
-        border-block: var(--border-width) solid var(--color-ink);
-    }
-    table:where([data-print="false"], :not([data-print], :not(html, body)[data-print]:not([data-print="false"]) *)):where([data-border="booktabs"]) thead tr:last-of-type :where(td, th) {
-        border-block-end:  var(--border-width) solid var(--color-ink);
-        padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
-
-        & > :where(
-            input:is(
-                [type="text"],
-                [type="email"],
-                [type="password"],
-                [type="search"],
-                [type="url"],
-                [type="tel"],
-                [type="number"]
-            ),
-            select,
-            textarea
-        )[data-surround="transparent"] {
-            padding-block-end: calc(((var(--box-height) - var(--line-height)) / 2) - var(--border-width));
+        &[data-border="booktabs"] {
+            border-block: var(--border-width) solid var(--color-ink);
         }
     }
 
@@ -209,187 +228,195 @@
         border-style:          none;
         display:               grid;
         padding:               var(--border-width);
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where(:not([data-border]), [data-border="sectioned"]) {
-        background-image: none;
-        padding:          0;
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where([data-border="booktabs"]) {
-        background-size:
-            0 100%,
-            0 100%,
-            100% var(--border-width),
-            100% var(--border-width);
-        padding-inline: 0;
-    }
 
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])) :where(thead, tbody, tfoot, tr) {
-        display: contents;
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])) > caption {
-        grid-column-end:   -1;
-        grid-column-start: 1;
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])) :where(td, th) {
-        border-style:   none;
-        padding-block:  calc((var(--box-height) - var(--line-height)) / 2);
-        padding-inline: var(--border-radius);
-        position:       relative;
-    }
+        &:where(:not([data-border]), [data-border="sectioned"]) {
+            background-image: none;
+            padding:          0;
+        }
+        &:where([data-border="booktabs"]) {
+            background-size:
+                0 100%,
+                0 100%,
+                100% var(--border-width),
+                100% var(--border-width);
+            padding-inline: 0;
+        }
 
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])) :where(td, th) {
-        &[colspan="2"] {
-            grid-column-end: span 2;
+        & :where(thead, tbody, tfoot, tr) {
+            display: contents;
         }
-        &[colspan="3"] {
-            grid-column-end: span 3;
+        & > caption {
+            grid-column-end:   -1;
+            grid-column-start: 1;
         }
-        &[colspan="4"] {
-            grid-column-end: span 4;
-        }
-        &[colspan="5"] {
-            grid-column-end: span 5;
-        }
-        &[colspan="6"] {
-            grid-column-end: span 6;
-        }
-        &[colspan="7"] {
-            grid-column-end: span 7;
-        }
-        &[colspan="8"] {
-            grid-column-end: span 8;
-        }
-        &[colspan="9"] {
-            grid-column-end: span 9;
-        }
-        &[rowspan="2"] {
-            grid-row-end: span 2;
-        }
-        &[rowspan="3"] {
-            grid-row-end: span 3;
-        }
-        &[rowspan="4"] {
-            grid-row-end: span 4;
-        }
-        &[rowspan="5"] {
-            grid-row-end: span 5;
-        }
-        &[rowspan="6"] {
-            grid-row-end: span 6;
-        }
-        &[rowspan="7"] {
-            grid-row-end: span 7;
-        }
-        &[rowspan="8"] {
-            grid-row-end: span 8;
-        }
-        &[rowspan="9"] {
-            grid-row-end: span 9;
-        }
-    }
+        & :where(td, th) {
+            border-style:   none;
+            padding-block:  calc((var(--box-height) - var(--line-height)) / 2);
+            padding-inline: var(--border-radius);
+            position:       relative;
 
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where([data-border="grid"]) :where(td, th):not(table > :last-child > tr:last-child > *, :where(
-        table > :last-child > tr:nth-last-child(2) > [rowspan="2"],
-        table > :last-child > tr:nth-last-child(3) > [rowspan="3"],
-        table > :last-child > tr:nth-last-child(4) > [rowspan="4"],
-        table > :last-child > tr:nth-last-child(5) > [rowspan="5"],
-        table > :last-child > tr:nth-last-child(6) > [rowspan="6"],
-        table > :last-child > tr:nth-last-child(7) > [rowspan="7"],
-        table > :last-child > tr:nth-last-child(8) > [rowspan="8"],
-        table > :last-child > tr:nth-last-child(9) > [rowspan="9"]
-    ))::after,
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where(:not([data-border]), [data-border="sectioned"], [data-border="booktabs"]) :where(
-        thead > tr:last-child > :is(td, th),
-        thead > tr:nth-last-child(2) > [rowspan="2"],
-        thead > tr:nth-last-child(3) > [rowspan="3"],
-        thead > tr:nth-last-child(4) > [rowspan="4"],
-        thead > tr:nth-last-child(5) > [rowspan="5"],
-        thead > tr:nth-last-child(6) > [rowspan="6"],
-        thead > tr:nth-last-child(7) > [rowspan="7"],
-        thead > tr:nth-last-child(8) > [rowspan="8"],
-        thead > tr:nth-last-child(9) > [rowspan="9"]
-    )::after,
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where(:not([data-border]), [data-border="sectioned"]) :where(
-        tbody:has(+ tfoot) > tr:last-child > :is(td, th),
-        tbody:has(+ tfoot) > tr:nth-last-child(2) > [rowspan="2"],
-        tbody:has(+ tfoot) > tr:nth-last-child(3) > [rowspan="3"],
-        tbody:has(+ tfoot) > tr:nth-last-child(4) > [rowspan="4"],
-        tbody:has(+ tfoot) > tr:nth-last-child(5) > [rowspan="5"],
-        tbody:has(+ tfoot) > tr:nth-last-child(6) > [rowspan="6"],
-        tbody:has(+ tfoot) > tr:nth-last-child(7) > [rowspan="7"],
-        tbody:has(+ tfoot) > tr:nth-last-child(8) > [rowspan="8"],
-        tbody:has(+ tfoot) > tr:nth-last-child(9) > [rowspan="9"]
-    )::after {
-        content:            "";
-        inset-block-end:    0;
-        inset-inline-end:   0;
-        inset-inline-start: 0;
-        position:           absolute;
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where([data-border="grid"]) :where(td, th):not(:last-child)::before,
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where(:not([data-border]), [data-border="sectioned"]) :where(tbody > tr > th[scope="row"])::before {
-        content:           "";
-        inset-block-end:   0;
-        inset-block-start: 0;
-        inset-inline-end:  0;
-        position:          absolute;
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where([data-border="grid"]) :where(td, th)[rowspan]:last-child:not(:first-child)::before {
-        content:            "";
-        inset-block-end:    0;
-        inset-block-start:  0;
-        inset-inline-start: calc(var(--border-width) * -1);
-        position:           absolute;
-    }
+            &[colspan="2"] {
+                grid-column-end: span 2;
+            }
+            &[colspan="3"] {
+                grid-column-end: span 3;
+            }
+            &[colspan="4"] {
+                grid-column-end: span 4;
+            }
+            &[colspan="5"] {
+                grid-column-end: span 5;
+            }
+            &[colspan="6"] {
+                grid-column-end: span 6;
+            }
+            &[colspan="7"] {
+                grid-column-end: span 7;
+            }
+            &[colspan="8"] {
+                grid-column-end: span 8;
+            }
+            &[colspan="9"] {
+                grid-column-end: span 9;
+            }
+            &[rowspan="2"] {
+                grid-row-end: span 2;
+            }
+            &[rowspan="3"] {
+                grid-row-end: span 3;
+            }
+            &[rowspan="4"] {
+                grid-row-end: span 4;
+            }
+            &[rowspan="5"] {
+                grid-row-end: span 5;
+            }
+            &[rowspan="6"] {
+                grid-row-end: span 6;
+            }
+            &[rowspan="7"] {
+                grid-row-end: span 7;
+            }
+            &[rowspan="8"] {
+                grid-row-end: span 8;
+            }
+            &[rowspan="9"] {
+                grid-row-end: span 9;
+            }
+        }
 
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])) :where(td, th)::after {
-        background-color: var(--color-ink);
-        block-size:       var(--border-width);
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])) :where(td, th)::before {
-        background-color: var(--color-ink);
-        inline-size:      var(--border-width);
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"]))[data-border="grid"] :where(td, th)::after,
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"]))[data-border="grid"] :where(td, th)::before {
-        background-color: var(--color-ink-mix);
+        &:where([data-border="grid"]) :where(td, th):not(table > :last-child > tr:last-child > *, :where(
+            table > :last-child > tr:nth-last-child(2) > [rowspan="2"],
+            table > :last-child > tr:nth-last-child(3) > [rowspan="3"],
+            table > :last-child > tr:nth-last-child(4) > [rowspan="4"],
+            table > :last-child > tr:nth-last-child(5) > [rowspan="5"],
+            table > :last-child > tr:nth-last-child(6) > [rowspan="6"],
+            table > :last-child > tr:nth-last-child(7) > [rowspan="7"],
+            table > :last-child > tr:nth-last-child(8) > [rowspan="8"],
+            table > :last-child > tr:nth-last-child(9) > [rowspan="9"]
+        ))::after,
+        &:where(:not([data-border]), [data-border="sectioned"], [data-border="booktabs"]) :where(
+            thead > tr:last-child > :is(td, th),
+            thead > tr:nth-last-child(2) > [rowspan="2"],
+            thead > tr:nth-last-child(3) > [rowspan="3"],
+            thead > tr:nth-last-child(4) > [rowspan="4"],
+            thead > tr:nth-last-child(5) > [rowspan="5"],
+            thead > tr:nth-last-child(6) > [rowspan="6"],
+            thead > tr:nth-last-child(7) > [rowspan="7"],
+            thead > tr:nth-last-child(8) > [rowspan="8"],
+            thead > tr:nth-last-child(9) > [rowspan="9"]
+        )::after,
+        &:where(:not([data-border]), [data-border="sectioned"]) :where(
+            tbody:has(+ tfoot) > tr:last-child > :is(td, th),
+            tbody:has(+ tfoot) > tr:nth-last-child(2) > [rowspan="2"],
+            tbody:has(+ tfoot) > tr:nth-last-child(3) > [rowspan="3"],
+            tbody:has(+ tfoot) > tr:nth-last-child(4) > [rowspan="4"],
+            tbody:has(+ tfoot) > tr:nth-last-child(5) > [rowspan="5"],
+            tbody:has(+ tfoot) > tr:nth-last-child(6) > [rowspan="6"],
+            tbody:has(+ tfoot) > tr:nth-last-child(7) > [rowspan="7"],
+            tbody:has(+ tfoot) > tr:nth-last-child(8) > [rowspan="8"],
+            tbody:has(+ tfoot) > tr:nth-last-child(9) > [rowspan="9"]
+        )::after {
+            content:            "";
+            inset-block-end:    0;
+            inset-inline-end:   0;
+            inset-inline-start: 0;
+            position:           absolute;
+        }
+        &:where([data-border="grid"]) :where(td, th):not(:last-child)::before,
+        &:where(:not([data-border]), [data-border="sectioned"]) :where(tbody > tr > th[scope="row"])::before {
+            content:           "";
+            inset-block-end:   0;
+            inset-block-start: 0;
+            inset-inline-end:  0;
+            position:          absolute;
+        }
+        &:where([data-border="grid"]) :where(td, th)[rowspan]:last-child:not(:first-child)::before {
+            content:            "";
+            inset-block-end:    0;
+            inset-block-start:  0;
+            inset-inline-start: calc(var(--border-width) * -1);
+            position:           absolute;
+        }
+
+        & :where(td, th)::after {
+            background-color: var(--color-ink);
+            block-size:       var(--border-width);
+        }
+        & :where(td, th)::before {
+            background-color: var(--color-ink);
+            inline-size:      var(--border-width);
+        }
+        &[data-border="grid"] :where(td, th)::after,
+        &[data-border="grid"] :where(td, th)::before {
+            background-color: var(--color-ink-mix);
+        }
     }
 
     /* === data-stripe === */
-    table[data-stripe] tbody tr:nth-child(even) {
-        background-color: var(--color-paper-mix);
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"]))[data-stripe] tbody tr:nth-child(even) > :where(td, th) {
-        background-color: var(--color-paper-mix);
+    table[data-stripe] {
+        & tbody tr:nth-child(even) {
+            background-color: var(--color-paper-mix);
+        }
+        &:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])) tbody tr:nth-child(even) > :where(td, th) {
+            background-color: var(--color-paper-mix);
+        }
     }
 
     /* === data-selectable === */
-    table[data-selectable] tbody tr:has(:checked) {
-        outline-color: var(--color-emphasis-ink);
-        outline-style: solid;
-        outline-width: var(--border-width);
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"]))[data-selectable] tbody tr:has(:checked) > :where(td, th)::after {
-        background-color:   transparent;
-        block-size:         auto;
-        border-block:       var(--border-width) solid var(--color-emphasis-ink);
-        content:            "";
-        inset-block-end:    0;
-        inset-block-start:  calc(var(--border-width) * -1);
-        inset-inline-end:   0;
-        inset-inline-start: 0;
-        position:           absolute;
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"]))[data-selectable] tbody tr:has(:checked) > :where(td, th):first-child::after {
-        border-inline-start: var(--border-width) solid var(--color-emphasis-ink);
-        inset-inline-start:  calc(var(--border-width) * -1);
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"]))[data-selectable] tbody tr:has(:checked) > :where(td, th):last-child::after {
-        border-inline-end: var(--border-width) solid var(--color-emphasis-ink);
-        inset-inline-end:  calc(var(--border-width) * -1);
-    }
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"]))[data-selectable] > tbody:last-child > tr:last-child:has(:checked) > :where(td, th)::after {
-        inset-block-end: calc(var(--border-width) * -1);
+    table[data-selectable] {
+        & tbody tr:has(:checked) {
+            outline-color: var(--color-emphasis-ink);
+            outline-style: solid;
+            outline-width: var(--border-width);
+        }
+
+        &:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])) {
+            & tbody tr:has(:checked) > :where(td, th) {
+                &::after {
+                    background-color:   transparent;
+                    block-size:         auto;
+                    border-block:       var(--border-width) solid var(--color-emphasis-ink);
+                    content:            "";
+                    inset-block-end:    0;
+                    inset-block-start:  calc(var(--border-width) * -1);
+                    inset-inline-end:   0;
+                    inset-inline-start: 0;
+                    position:           absolute;
+                }
+                &:first-child::after {
+                    border-inline-start: var(--border-width) solid var(--color-emphasis-ink);
+                    inset-inline-start:  calc(var(--border-width) * -1);
+                }
+                &:last-child::after {
+                    border-inline-end: var(--border-width) solid var(--color-emphasis-ink);
+                    inset-inline-end:  calc(var(--border-width) * -1);
+                }
+            }
+            & > tbody:last-child > tr:last-child:has(:checked) > :where(td, th)::after {
+                inset-block-end: calc(var(--border-width) * -1);
+            }
+        }
     }
 
     @media (forced-colors: active) {
