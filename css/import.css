@@ -27,6 +27,7 @@
 
     css.popup,
     css.toast,
+    css.progress,
     css.status; /* dependency: list */
 
 @import url("reset.css");
@@ -52,4 +53,5 @@
 
 @import url("popup.css");
 @import url("toast.css");
+@import url("progress.css");
 @import url("status.css");
