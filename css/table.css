@@ -288,9 +288,38 @@
         }
     }
 
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where([data-border="grid"]) :where(td, th):not(table > :last-child > tr:last-child > *)::after,
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where(:not([data-border]), [data-border="sectioned"], [data-border="booktabs"]) :where(thead > tr:last-child > :is(td, th))::after,
-    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where(:not([data-border]), [data-border="sectioned"]) :where(tbody:has(+ tfoot) > tr:last-child > :is(td, th))::after {
+    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where([data-border="grid"]) :where(td, th):not(table > :last-child > tr:last-child > *, :where(
+        table > :last-child > tr:nth-last-child(2) > [rowspan="2"],
+        table > :last-child > tr:nth-last-child(3) > [rowspan="3"],
+        table > :last-child > tr:nth-last-child(4) > [rowspan="4"],
+        table > :last-child > tr:nth-last-child(5) > [rowspan="5"],
+        table > :last-child > tr:nth-last-child(6) > [rowspan="6"],
+        table > :last-child > tr:nth-last-child(7) > [rowspan="7"],
+        table > :last-child > tr:nth-last-child(8) > [rowspan="8"],
+        table > :last-child > tr:nth-last-child(9) > [rowspan="9"]
+    ))::after,
+    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where(:not([data-border]), [data-border="sectioned"], [data-border="booktabs"]) :where(
+        thead > tr:last-child > :is(td, th),
+        thead > tr:nth-last-child(2) > [rowspan="2"],
+        thead > tr:nth-last-child(3) > [rowspan="3"],
+        thead > tr:nth-last-child(4) > [rowspan="4"],
+        thead > tr:nth-last-child(5) > [rowspan="5"],
+        thead > tr:nth-last-child(6) > [rowspan="6"],
+        thead > tr:nth-last-child(7) > [rowspan="7"],
+        thead > tr:nth-last-child(8) > [rowspan="8"],
+        thead > tr:nth-last-child(9) > [rowspan="9"]
+    )::after,
+    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where(:not([data-border]), [data-border="sectioned"]) :where(
+        tbody:has(+ tfoot) > tr:last-child > :is(td, th),
+        tbody:has(+ tfoot) > tr:nth-last-child(2) > [rowspan="2"],
+        tbody:has(+ tfoot) > tr:nth-last-child(3) > [rowspan="3"],
+        tbody:has(+ tfoot) > tr:nth-last-child(4) > [rowspan="4"],
+        tbody:has(+ tfoot) > tr:nth-last-child(5) > [rowspan="5"],
+        tbody:has(+ tfoot) > tr:nth-last-child(6) > [rowspan="6"],
+        tbody:has(+ tfoot) > tr:nth-last-child(7) > [rowspan="7"],
+        tbody:has(+ tfoot) > tr:nth-last-child(8) > [rowspan="8"],
+        tbody:has(+ tfoot) > tr:nth-last-child(9) > [rowspan="9"]
+    )::after {
         content:            "";
         inset-block-end:    0;
         inset-inline-end:   0;
@@ -304,6 +333,13 @@
         inset-block-start: 0;
         inset-inline-end:  0;
         position:          absolute;
+    }
+    table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])):where([data-border="grid"]) :where(td, th)[rowspan]:last-child:not(:first-child)::before {
+        content:            "";
+        inset-block-end:    0;
+        inset-block-start:  0;
+        inset-inline-start: calc(var(--border-width) * -1);
+        position:           absolute;
     }
 
     table:where(:is([data-print], :not(html, body)[data-print]:not([data-print="false"]) *):not([data-print="false"])) :where(td, th)::after {
