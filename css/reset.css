@@ -174,9 +174,7 @@
         border: unset;
     }
 
-    /* removes spacing between cells in tables */
     table {
-        border-collapse: collapse;
         border-color: inherit; /* per tailwind-preflight.css:162-172 */
         text-indent: 0; /* per tailwind-preflight.css:162-172 */
     }

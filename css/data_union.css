@@ -231,7 +231,9 @@
         label,
         button,
         input,
-        select
+        select,
+        [data-surround="fill"],
+        [data-surround="outline"]
     ) ~ label > :where(
         input:is(
             [type="text"],
@@ -248,7 +250,9 @@
         label,
         button,
         input,
-        select
+        select,
+        [data-surround="fill"],
+        [data-surround="outline"]
     ) ~ :where(
         :is(
             button,
@@ -322,7 +326,9 @@
         label,
         button,
         input,
-        select
+        select,
+        [data-surround="fill"],
+        [data-surround="outline"]
     ) ~ label > :where(
         input:is(
             [type="text"],
@@ -339,7 +345,9 @@
         label,
         button,
         input,
-        select
+        select,
+        [data-surround="fill"],
+        [data-surround="outline"]
     ) ~ :where(
         :is(
             button,

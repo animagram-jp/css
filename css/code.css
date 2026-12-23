@@ -1,0 +1,35 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Andyou <andyou@animagram.jp>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*  Usage:
+
+    <pre>
+        <code | samp tabindex="0"></code | samp>
+        <button type="button" data-sign="copy"></button></pre>
+*/
+@layer css.code {
+
+    pre:has(> [data-sign="copy"]) {
+        display:               grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        overflow-x:            visible;
+
+        & > :not([data-sign="copy"]) {
+            overflow-x:    auto;
+            padding-block: calc((var(--box-height) - var(--line-height)) / 2);
+        }
+
+        & > [data-sign="copy"] {
+            align-self:          start;
+            margin-inline-start: var(--border-radius);
+        }
+
+        @media print {
+            & > [data-sign="copy"] {
+                display: none;
+            }
+        }
+    }
+}

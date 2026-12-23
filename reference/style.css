@@ -178,6 +178,23 @@ table[data-print] {
     gap: 0.5rem;
 }
 
+fieldset > label:has(> input:is([type="radio"], [type="checkbox"]):not(:checked)) + div {
+    display: none;
+}
+
+@media screen {
+    #scrollable-table {
+        max-block-size: 12rem;
+        overflow:       auto;
+
+        & thead th {
+            background-color:  var(--color-paper);
+            inset-block-start: 0;
+            position:          sticky;
+        }
+    }
+}
+
 @container (inline-size < 48rem) {
     fieldset[data-axis="inline"]:has(> label > input:is([type="radio"], [type="checkbox"]:not([role="switch"], [aria-controls]))) {
         grid-template-columns: none;

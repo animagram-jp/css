@@ -8,6 +8,8 @@
     <* data-surround="fill | outline | transparent"></*>
 
     <* data-style="underline"></*>
+
+    <a target="_blank"></a>
 */
 @layer css.data_style {
 
@@ -174,14 +176,25 @@
             [type="button"],
             [type="submit"],
             [type="reset"],
-            summary
+            input:is(
+                [type="text"],
+                [type="email"],
+                [type="password"],
+                [type="search"],
+                [type="url"],
+                [type="tel"],
+                [type="number"]
+            ),
+            select,
+            summary,
+            textarea
         )[data-surround="transparent"],
         :where([role="menu"], [role="listbox"]) > [role]:where(a, button),
         :where([role="menu"], [role="listbox"]) > label:has(> input[role]:not(:disabled, [aria-disabled="true"])),
         [popovertarget]:not([data-surround])
     ) {
         @media (hover: hover) {
-            &:where(:hover) {
+            &:where(:hover:not([readonly])) {
                 outline-color: var(--color-focus);
                 outline-style: solid;
             }
@@ -198,7 +211,7 @@
             }
         }
 
-        &:where(:active, [aria-pressed="true"]) {
+        &:where(:active:not([readonly]), [aria-pressed="true"]) {
             outline-color: var(--color-focus);
             outline-style: solid;
         }
@@ -210,7 +223,7 @@
 
     [data-style="underline"],
     :where(summary, a, :has(> input[role="tab"])):not([data-surround]) {
-        background-color:          var(--color-paper);
+        background-color:          transparent;
         border:                    none;
         box-decoration-break:      clone;
         color:                     var(--color-emphasis-ink);
@@ -219,6 +232,63 @@
         text-decoration-line:      underline;
         text-decoration-thickness: 0.0625rem;
         text-underline-offset:     0.3em;
+    }
+
+    a:any-link[target="_blank"]:not([data-sign], [data-facet], [data-surround])::after {
+        background-color:    currentColor;
+        clip-path:           shape(
+            from 43.75% calc(50% - 0.375em),
+            line to 43.75% calc(50% - 0.3125em),
+            line to 18.75% calc(50% - 0.3125em),
+            line to 18.75% calc(50% + 0.3125em),
+            line to 81.25% calc(50% + 0.3125em),
+            line to 81.25% calc(50% + 0.0625em),
+            line to 87.5% calc(50% + 0.0625em),
+            line to 87.5% calc(50% + 0.375em),
+            line to 12.5% calc(50% + 0.375em),
+            line to 12.5% calc(50% - 0.375em),
+            close,
+            move to 87.5% calc(50% - 0.375em),
+            line to 87.5% calc(50% - 0.0625em),
+            line to 81.25% calc(50% - 0.0625em),
+            line to 81.25% calc(50% - 0.2683em),
+            line to 43.75% calc(50% + 0.1067em),
+            line to 39.33% calc(50% + 0.0625em),
+            line to 76.83% calc(50% - 0.3125em),
+            line to 56.25% calc(50% - 0.3125em),
+            line to 56.25% calc(50% - 0.375em),
+            close
+        );
+        content:             "\2060" / "";
+        forced-color-adjust: none;
+        margin-inline-start: 0.125em;
+        padding-inline-end:  1em;
+    }
+
+    a:any-link[target="_blank"]:not([data-sign], [data-facet], [data-surround]):dir(rtl)::after {
+        clip-path: shape(
+            from 56.25% calc(50% - 0.375em),
+            line to 56.25% calc(50% - 0.3125em),
+            line to 81.25% calc(50% - 0.3125em),
+            line to 81.25% calc(50% + 0.3125em),
+            line to 18.75% calc(50% + 0.3125em),
+            line to 18.75% calc(50% + 0.0625em),
+            line to 12.5% calc(50% + 0.0625em),
+            line to 12.5% calc(50% + 0.375em),
+            line to 87.5% calc(50% + 0.375em),
+            line to 87.5% calc(50% - 0.375em),
+            close,
+            move to 12.5% calc(50% - 0.375em),
+            line to 12.5% calc(50% - 0.0625em),
+            line to 18.75% calc(50% - 0.0625em),
+            line to 18.75% calc(50% - 0.2683em),
+            line to 56.25% calc(50% + 0.1067em),
+            line to 60.67% calc(50% + 0.0625em),
+            line to 23.17% calc(50% - 0.3125em),
+            line to 43.75% calc(50% - 0.3125em),
+            line to 43.75% calc(50% - 0.375em),
+            close
+        );
     }
 
     /* --- focus --- */

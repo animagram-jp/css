@@ -14,6 +14,7 @@
     css.heading,
     css.list,
     css.table,
+    css.code,
 
     css.input,
     css.button,
@@ -40,6 +41,7 @@
 @import url("heading.css");
 @import url("list.css");
 @import url("table.css");
+@import url("code.css");
 
 @import url("input.css");
 @import url("button.css");

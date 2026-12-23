@@ -211,6 +211,14 @@
         html {
             font-size: 14pt;
         }
+
+        :where(h1, h2, h3, h4, h5, h6) {
+            break-after: avoid;
+        }
+
+        :where(figure, li:not(:has(ol, ul)), td, th, tr) {
+            break-inside: avoid;
+        }
     }
 
     /* --- :root[data-print] --- */
@@ -256,6 +264,16 @@
         font-style: normal;
         font-variant-ligatures: none; /* per kiso.css:203 */
         font-variation-settings: initial; /* per kiso.css:194 */
+    }
+
+    pre {
+        overflow-x: auto;
+    }
+
+    @media print {
+        pre {
+            white-space: pre-wrap;
+        }
     }
 
     :where([aria-current]:not([aria-current="false"])) {
