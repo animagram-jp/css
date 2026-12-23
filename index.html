@@ -1424,12 +1424,25 @@ npm run test</code>
             <section>
                 <h2>Breadcrumb</h2>
                 <section data-sign="rule">
+                    <h3>slash</h3>
                     <nav aria-label="breadcrumb">
                         <a href="#dummy">Home</a>
                         <span aria-hidden="true">/</span>
                         <a href="#dummy">Guide</a>
                         <span aria-hidden="true">/</span>
                         <span aria-current="page">Documents</span></nav></section></section>
+
+            <section>
+                <h2>Pagination</h2>
+                <section data-sign="rule">
+                    <nav aria-label="pagination" data-union="inline">
+                        <a href="#dummy" data-surround="outline">1</a>
+                        <span data-surround="transparent">…</span>
+                        <a href="#dummy" rel="prev" data-surround="outline">4</a>
+                        <span aria-current="page" data-surround="transparent">5</span>
+                        <a href="#dummy" rel="next" data-surround="outline">6</a>
+                        <span data-surround="transparent">…</span>
+                        <a href="#dummy" data-surround="outline">12</a></nav></section></section>
 
             <section>
                 <h2>Icon badge</h2>

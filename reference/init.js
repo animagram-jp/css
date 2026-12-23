@@ -61,6 +61,8 @@ const S = {
     step_buttons: new Map(),
 };
 
+const COPIED_IN_MS = 2000;
+const COPY_BUTTON = 'pre > button[data-sign="copy"]';
 const PASSWORD_TOGGLE = 'input[type="checkbox"][data-facet="eye"][aria-controls]';
 
 function start() {
@@ -281,7 +283,26 @@ function on_change(e) {
     }
 }
 
+const copied_timers = new WeakMap();
+
+async function copy_code(button) {
+    try {
+        await navigator.clipboard.writeText(button.parentElement.querySelector("code").textContent);
+    } catch (err) {
+        console.warn("copy: failed to write to the clipboard.", err);
+        return;
+    }
+    button.setAttribute("aria-pressed", "true");
+    clearTimeout(copied_timers.get(button));
+    copied_timers.set(button, setTimeout(() => button.removeAttribute("aria-pressed"), COPIED_IN_MS));
+}
+
 function on_click(e) {
+    const copy_button = e.target.closest(COPY_BUTTON);
+    if (copy_button) {
+        copy_code(copy_button);
+        return;
+    }
     const button = S.step_buttons.get(e.target.closest("button[data-sign]"));
     if (!button) return;
     step_value(button.input, button.sign);
