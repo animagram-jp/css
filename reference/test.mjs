@@ -20,6 +20,8 @@ const SCHEMES = [
     { name: "dark-less-contrast",  colorScheme: "dark",  contrast: "no-preference" },
 ];
 
+const TABS = ["tab-1", "tab-2", "tab-3"];
+
 const KEPT = ["FAIL", "POTENTIAL"];
 
 const CONTRAST = "text_contrast_sufficient";
@@ -91,7 +93,7 @@ const force = async (session, selector, pseudo) => {
     return nodeIds.length;
 };
 
-const open = async (browser, scheme) => {
+const open = async (browser, scheme, tab) => {
     const context = await browser.newContext({ colorScheme: scheme.colorScheme });
     const page = await context.newPage();
     await page.emulateMedia({
@@ -99,9 +101,10 @@ const open = async (browser, scheme) => {
         contrast: scheme.contrast,
     });
     await page.goto(pathToFileURL(PAGE).href, { waitUntil: "load" });
-    await page.evaluate((name) => {
+    await page.evaluate(({ name, tab }) => {
         document.documentElement.setAttribute("data-color-scheme", name);
-    }, scheme.name);
+        document.getElementById(tab).checked = true;
+    }, { name: scheme.name, tab });
     return { context, page };
 };
 
@@ -147,16 +150,18 @@ const run = (page, scope = null) => page.evaluate(async ({ guideline, kept, igno
 
     return {
         findings,
-        ignored: scoped.filter(isIgnored).map(r => r.ruleId),
+        ignored: scoped.filter(isIgnored).map(r => ({
+            ruleId: r.ruleId,
+            reasonId: r.reasonId,
+            outcome: r.value[1],
+            path: r.path?.dom ?? "",
+        })),
         numExecuted: report.numExecuted,
     };
 }, { guideline: GUIDELINE, kept: KEPT, ignored: IGNORED, scope });
 
-const browser = await chromium.launch();
-const results = [];
-
-for (const scheme of SCHEMES) {
-    const { context, page } = await open(browser, scheme);
+const scan = async (browser, scheme, tab) => {
+    const { context, page } = await open(browser, scheme, tab);
     const normalized = await normalize(page);
     await page.addScriptTag({ path: ACE_PATH });
     const { findings: layout, ignored: layoutIgnored, numExecuted } = await run(page);
@@ -166,10 +171,12 @@ for (const scheme of SCHEMES) {
         .filter(f => f.ruleId !== CONTRAST)
         .map(f => ({ ...f, state: "default" }));
     const forced = {};
-    let ignored = layoutIgnored.filter(id => id !== CONTRAST).length;
+    const ignored = layoutIgnored
+        .filter(i => i.ruleId !== CONTRAST)
+        .map(i => ({ ...i, state: "default" }));
 
     for (const state of STATES) {
-        const { context, page } = await open(browser, scheme);
+        const { context, page } = await open(browser, scheme, tab);
         const session = await context.newCDPSession(page);
         if (state.scope !== null) {
             forced[state.name] = await force(session, state.scope, state.pseudo);
@@ -178,12 +185,31 @@ for (const scheme of SCHEMES) {
         await normalize(page);
         await page.addScriptTag({ path: ACE_PATH });
         const { findings: contrast, ignored: contrastIgnored } = await run(page, state.scope);
-        ignored += contrastIgnored.filter(id => id === CONTRAST).length;
+        ignored.push(...contrastIgnored
+            .filter(i => i.ruleId === CONTRAST)
+            .map(i => ({ ...i, state: state.name })));
         findings.push(...contrast
             .filter(f => f.ruleId === CONTRAST)
             .map(f => ({ ...f, state: state.name })));
         await context.close();
     }
+
+    return { findings, ignored, numExecuted, normalized, forced };
+};
+
+const unique = (list) => [...new Map(
+    list.map(r => [[r.ruleId, r.reasonId, r.outcome, r.state, r.path].join("|"), r])
+).values()];
+
+const browser = await chromium.launch();
+const results = [];
+
+for (const scheme of SCHEMES) {
+    const scans = await Promise.all(TABS.map(tab => scan(browser, scheme, tab)));
+    const findings = unique(scans.flatMap(s => s.findings));
+    const ignored = unique(scans.flatMap(s => s.ignored)).length;
+    const numExecuted = scans.reduce((n, s) => n + s.numExecuted, 0);
+    const { normalized, forced } = scans[0];
 
     results.push({ scheme: scheme.name, findings, ignored, numExecuted, normalized, forced });
 
@@ -208,7 +234,7 @@ writeFileSync(OUT, JSON.stringify({
 const total = (outcome) => results.reduce(
     (n, r) => n + r.findings.filter(f => f.outcome === outcome).length, 0);
 console.log(
-    `done: reference/test.json (${results.length} scans, ` +
+    `done: reference/test.json (${SCHEMES.length} schemes, ${TABS.length} tabs, ` +
     `${total("FAIL")} failing, ${total("POTENTIAL")} needing review, ` +
     `${results.reduce((n, r) => n + r.ignored, 0)} ignored)`
 );
