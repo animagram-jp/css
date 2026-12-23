@@ -174,14 +174,25 @@
             [type="button"],
             [type="submit"],
             [type="reset"],
-            summary
+            input:is(
+                [type="text"],
+                [type="email"],
+                [type="password"],
+                [type="search"],
+                [type="url"],
+                [type="tel"],
+                [type="number"]
+            ),
+            select,
+            summary,
+            textarea
         )[data-surround="transparent"],
         :where([role="menu"], [role="listbox"]) > [role]:where(a, button),
         :where([role="menu"], [role="listbox"]) > label:has(> input[role]:not(:disabled, [aria-disabled="true"])),
         [popovertarget]:not([data-surround])
     ) {
         @media (hover: hover) {
-            &:where(:hover) {
+            &:where(:hover:not([readonly])) {
                 outline-color: var(--color-focus);
                 outline-style: solid;
             }
@@ -198,7 +209,7 @@
             }
         }
 
-        &:where(:active, [aria-pressed="true"]) {
+        &:where(:active:not([readonly]), [aria-pressed="true"]) {
             outline-color: var(--color-focus);
             outline-style: solid;
         }
