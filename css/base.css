@@ -266,6 +266,16 @@
         font-variation-settings: initial; /* per kiso.css:194 */
     }
 
+    pre {
+        overflow-x: auto;
+    }
+
+    @media print {
+        pre {
+            white-space: pre-wrap;
+        }
+    }
+
     :where([aria-current]:not([aria-current="false"])) {
         font-weight: bold;
     }
