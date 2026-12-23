@@ -140,8 +140,39 @@ jobs:
               id: "deployment"
               uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-    deploy_npm:
+    release:
         needs: build
+        if: github.ref_type == 'tag'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - name: "git checkout"
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: "verify package version matches the tag"
+              working-directory: "reference"
+              env:
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  version="$(jq -r .version package.json)"
+                  if [ "$version" != "$TAG" ]; then
+                      echo "::error::package.json version $version does not match tag $TAG"
+                      exit 1
+                  fi
+
+            - name: "create the release"
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  gh release view "$TAG" --repo "$GITHUB_REPOSITORY" ||
+                      gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+
+    deploy_npm:
+        needs: release
         if: github.ref_type == 'tag'
         runs-on: ubuntu-latest
         permissions:
@@ -158,17 +189,6 @@ jobs:
               with:
                   node-version: "lts/*"
                   registry-url: "https://registry.npmjs.org"
-
-            - name: "verify package version matches the tag"
-              working-directory: "reference"
-              env:
-                  TAG: ${{ github.ref_name }}
-              run: |
-                  version="$(node -p "require('./package.json').version")"
-                  if [ "$version" != "$TAG" ]; then
-                      echo "::error::package.json version $version does not match tag $TAG"
-                      exit 1
-                  fi
 
             - name: "npm publish"
               working-directory: "reference"
