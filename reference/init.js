@@ -8,6 +8,8 @@ const ICON_BADGE = {
 const ICON_BADGE_RADIUS_RATIO = 5 / 32;
 const ICON_BADGE_STROKE_RATIO = 0.3;
 
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+
 const REPORT_URL = "./reference/test.json";
 const REPORT_ROW_MAXIMUM = 32;
 const REPORT_CELL_COUNT = 7;
@@ -90,11 +92,11 @@ function start() {
 
     const link = [...document.querySelectorAll('link[rel~="icon"]')].find((link) => link.href && !link.href.startsWith("data:,"));
     if (link && document.querySelector('input[name="icon-badge"]')) {
-        const canvas = document.createElement("canvas");
-        const base = new Image();
-        base.crossOrigin = "anonymous";
-        base.src = link.href;
-        S.icon_badge = { link, href: link.href, canvas, context: canvas.getContext("2d"), base };
+        const overlay = document.createElement("link");
+        overlay.rel = "icon";
+        overlay.type = "image/svg+xml";
+        overlay.setAttribute("sizes", "any");
+        S.icon_badge = { link, overlay, base: null };
     }
 
     for (const input of document.querySelectorAll('input[inputmode="numeric"]:not([aria-disabled="true"])')) {
@@ -110,6 +112,7 @@ function start() {
     }
 
     if (document.getElementById("tabpanel-4_table")) load_report();
+    if (S.icon_badge) load_icon_badge();
 
     bind();
 }
@@ -317,13 +320,6 @@ function bind() {
     document.addEventListener("focusin", (e) => {
         if (e.target.matches('input[inputmode="numeric"][maxlength]')) e.target.select();
     });
-
-    if (S.icon_badge) {
-        S.icon_badge.base.addEventListener("load", draw_icon_badge);
-        S.icon_badge.base.addEventListener("error", () => {
-            console.warn("icon-badge: failed to load base icon image.");
-        });
-    }
 }
 
 function set_color_scheme(radio) {
@@ -343,45 +339,52 @@ function apply_hue(hue) {
     S.root.style.setProperty("--color-emphasis-ink", result);
 }
 
+async function load_icon_badge() {
+    try {
+        const response = await fetch(S.icon_badge.link.href);
+        if (!response.ok) throw new Error(`${response.status}`);
+        const blob = await response.blob();
+        S.icon_badge.base = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.addEventListener("load", () => resolve(reader.result));
+            reader.addEventListener("error", () => reject(reader.error));
+            reader.readAsDataURL(blob);
+        });
+    } catch (err) {
+        console.warn("icon-badge: failed to load base icon image.", err);
+        return;
+    }
+    draw_icon_badge();
+}
+
 function draw_icon_badge() {
     if (!S.icon_badge) return;
-    const { link, href, canvas, context, base } = S.icon_badge;
-    const name = document.querySelector('input[name="icon-badge"]:checked')?.value;
-    if (name === "none" || !base.complete) {
-        link.href = href;
+    const { link, overlay, base } = S.icon_badge;
+    const badge = ICON_BADGE[document.querySelector('input[name="icon-badge"]:checked')?.value];
+    if (!badge || !base) {
+        overlay.replaceWith(link);
         return;
     }
 
-    const badge = ICON_BADGE[name];
-    const size = Math.min(base.naturalWidth, base.naturalHeight);
-    if (!badge || !size) return;
-
-    const radius = size * ICON_BADGE_RADIUS_RATIO;
+    const radius = ICON_BADGE_RADIUS_RATIO;
     const stroke = radius * ICON_BADGE_STROKE_RATIO;
-    const center = size - radius - stroke;
-    canvas.width = canvas.height = size;
+    const center = 1 - radius - stroke;
 
-    context.clearRect(0, 0, size, size);
-    context.imageSmoothingQuality = "high";
-    context.drawImage(base, 0, 0, size, size);
-
-    context.beginPath();
-    context.arc(center, center, radius, 0, Math.PI * 2);
-    context.strokeStyle = badge.stroke;
-    context.lineWidth = stroke * 2;
-    context.stroke();
-
-    context.beginPath();
-    context.arc(center, center, radius, 0, Math.PI * 2);
-    context.fillStyle = badge.fill;
-    context.fill();
-
-    try {
-        link.href = canvas.toDataURL("image/png");
-    } catch (err) {
-        console.warn("icon-badge: canvas is tainted, skipping badge overlay.", err);
-        link.href = href;
+    const svg = document.createElementNS(SVG_NAMESPACE, "svg");
+    svg.setAttribute("viewBox", "0 0 1 1");
+    const image = document.createElementNS(SVG_NAMESPACE, "image");
+    const circle = document.createElementNS(SVG_NAMESPACE, "circle");
+    const attributes = [
+        [image, { href: base, width: 1, height: 1 }],
+        [circle, { cx: center, cy: center, r: radius, fill: badge.fill, "paint-order": "stroke", stroke: badge.stroke, "stroke-width": stroke * 2 }],
+    ];
+    for (const [element, map] of attributes) {
+        for (const [name, value] of Object.entries(map)) element.setAttribute(name, value);
     }
+    svg.append(image, circle);
+
+    overlay.href = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+    link.replaceWith(overlay);
 }
 
 function preferred_color_scheme() {
