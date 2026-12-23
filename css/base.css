@@ -211,6 +211,14 @@
         html {
             font-size: 14pt;
         }
+
+        :where(h1, h2, h3, h4, h5, h6) {
+            break-after: avoid;
+        }
+
+        :where(figure, li:not(:has(ol, ul)), td, th, tr) {
+            break-inside: avoid;
+        }
     }
 
     /* --- :root[data-print] --- */
