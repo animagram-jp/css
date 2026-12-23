@@ -256,12 +256,12 @@
     */
     label:has(:not(input[type="radio"]):required) > :not(input, select, textarea):first-child::after {
         color:   var(--color-error);
-        content: "*";
+        content: "*" / "";
     }
 
     label:has(+ :not([type="radio"]):required)::after {
         color:   var(--color-error);
-        content: "*";
+        content: "*" / "";
     }
 
     fieldset:has(input[type="radio"]:required) > legend > :first-child::after {
