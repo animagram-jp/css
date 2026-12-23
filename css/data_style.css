@@ -221,7 +221,7 @@
 
     [data-style="underline"],
     :where(summary, a, :has(> input[role="tab"])):not([data-surround]) {
-        background-color:          var(--color-paper);
+        background-color:          transparent;
         border:                    none;
         box-decoration-break:      clone;
         color:                     var(--color-emphasis-ink);
