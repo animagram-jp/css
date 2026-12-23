@@ -90,7 +90,11 @@
                             <option>option</option></select></label>
                     <label>
                         <span>textarea</span>
-                        <textarea></textarea></label></section>
+                        <textarea></textarea></label>
+                    <label data-axis="block">
+                        <span>textarea, output</span>
+                        <textarea id="textarea-output" maxlength="200" aria-describedby="textarea-output-description"></textarea>
+                        <span id="textarea-output-description" data-size="sm"><output for="textarea-output">0</output> / 200</span></label></section>
 
                 <section data-sign="rule">
                     <h3>numeric, maxlength</h3>
@@ -137,6 +141,12 @@
                     <h3>transparent</h3>
                     <button type="button" data-surround="transparent">button</button>
                     <a href="#dummy" data-surround="transparent">a</a>
+                    <label>
+                        <span>input</span>
+                        <input type="text" value="input" data-surround="transparent"></label>
+                    <label>
+                        <span>input aria-invalid</span>
+                        <input type="text" value="aria-invalid" aria-invalid="true" data-surround="transparent"></label>
                     <details>
                         <summary data-surround="transparent">summary</summary>
                         <p>p</p></details></section>
@@ -699,7 +709,11 @@
                         <input max="100" min="0" step="10" type="range" value="70" aria-invalid="true"></label>
                     <label>
                         <span>disabled</span>
-                        <input disabled max="100" min="0" step="10" type="range" value="80"></label></section></section>
+                        <input disabled max="100" min="0" step="10" type="range" value="80"></label>
+                    <label>
+                        <span>output</span>
+                        <input id="slider-output" max="100" min="0" type="range" value="40">
+                        <span><output for="slider-output">40</output></span></label></section></section>
 
             <section>
                 <h2>Search</h2>
@@ -787,6 +801,13 @@
                     <label for="error-name">Name</label>
                     <p id="error-name-message" role="alert" data-sign="rule"><strong>Error:</strong> Enter your full name</p>
                     <input id="error-name" type="text" aria-describedby="error-name-message" aria-invalid="true"></section>
+
+                <section data-sign="rule">
+                    <h3>error message, data-axis="block"</h3>
+                    <label data-axis="block">
+                        <span>Phone number</span>
+                        <span role="alert" data-sign="rule"><strong>Error:</strong> Enter numbers only</span>
+                        <input type="tel" value="abc" aria-invalid="true"></label></section>
 
                 <section data-sign="rule">
                     <h3>success</h3>
@@ -1357,6 +1378,64 @@
                             <input name="grid-demo-3f" type="radio" value="f"></label></fieldset></section></section>
 
             <section>
+                <h2>Conditional field</h2>
+                <section data-sign="rule">
+                    <fieldset>
+                        <legend>
+                            <span>Contact</span></legend>
+                        <label>
+                            <span>Email</span>
+                            <input checked name="conditional-field" type="radio"></label>
+                        <div data-sign="rule">
+                            <label data-axis="block">
+                                <span>Email address</span>
+                                <input autocomplete="email" type="email"></label></div>
+                        <label>
+                            <span>Phone</span>
+                            <input name="conditional-field" type="radio"></label>
+                        <div data-sign="rule">
+                            <label data-axis="block">
+                                <span>Phone number</span>
+                                <input autocomplete="tel" type="tel"></label></div></fieldset></section></section>
+
+            <section>
+                <h2>Scrollable table</h2>
+                <section data-sign="rule">
+                    <section id="scrollable-table" aria-labelledby="scrollable-table-caption" tabindex="0">
+                        <table>
+                            <caption id="scrollable-table-caption">Monthly orders</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Month</th>
+                                    <th scope="col">Orders</th>
+                                    <th scope="col">Amount</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">January</th>
+                                    <td>12</td>
+                                    <td>3400</td></tr>
+                                <tr>
+                                    <th scope="row">February</th>
+                                    <td>8</td>
+                                    <td>2100</td></tr>
+                                <tr>
+                                    <th scope="row">March</th>
+                                    <td>105</td>
+                                    <td>28900</td></tr>
+                                <tr>
+                                    <th scope="row">April</th>
+                                    <td>31</td>
+                                    <td>8700</td></tr>
+                                <tr>
+                                    <th scope="row">May</th>
+                                    <td>47</td>
+                                    <td>12600</td></tr>
+                                <tr>
+                                    <th scope="row">June</th>
+                                    <td>26</td>
+                                    <td>7300</td></tr></tbody></table></section></section></section>
+
+            <section>
                 <h2>Sortable table</h2>
                 <section data-sign="rule">
                     <table>
@@ -1397,7 +1476,7 @@
                 <h2>Code</h2>
                 <section data-sign="rule">
                     <h3>pre</h3>
-                    <pre tabindex="0"><code>npm install @animagram/css</code></pre></section>
+                    <pre><code>npm install @animagram/css</code></pre></section>
                 <section data-sign="rule">
                     <h3>copy</h3>
                     <pre><code tabindex="0">docker run --rm -v "$PWD/reference":/w -w /w node:lts-slim npm ci --ignore-scripts &amp;&amp; install -m 644 reference/node_modules/@animagram/css/animagram_css.css distribution/css/animagram_css.css

@@ -57,6 +57,7 @@ const S = {
     eruda: false,
     header_button: null,
     icon_badge: null,
+    outputs: new Map(),
     steps: new Map(),
     step_buttons: new Map(),
 };
@@ -111,6 +112,13 @@ function start() {
         for (const button of label.querySelectorAll("button[data-sign]")) {
             S.step_buttons.set(button, { input, sign: button.dataset.sign === "plus" ? 1 : -1 });
         }
+    }
+
+    for (const output of document.querySelectorAll("output[for]")) {
+        const input = document.getElementById(output.htmlFor.value);
+        if (!input) continue;
+        S.outputs.set(input, output);
+        draw_output(input);
     }
 
     if (document.getElementById("tabpanel-4_table")) load_report();
@@ -308,6 +316,14 @@ function on_click(e) {
     step_value(button.input, button.sign);
 }
 
+function on_input(e) {
+    if (S.outputs.has(e.target)) draw_output(e.target);
+}
+
+function draw_output(input) {
+    S.outputs.get(input).textContent = input instanceof HTMLTextAreaElement ? input.textLength : input.value;
+}
+
 function on_keydown(e) {
     if (!S.steps.has(e.target)) return;
     const sign = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0;
@@ -335,6 +351,7 @@ function step_value(input, sign) {
 function bind() {
     document.addEventListener("change", on_change);
     document.addEventListener("click", on_click);
+    document.addEventListener("input", on_input);
     document.addEventListener("keydown", on_keydown);
     document.addEventListener("submit", on_submit);
 
