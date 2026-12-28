@@ -260,10 +260,10 @@
         [inputmode="numeric"]
     ) {
         font-family: var(--font-family-monospace);
-        font-feature-settings: initial; /* per kiso.css:193 */
+        font-feature-settings: initial;
         font-style: normal;
-        font-variant-ligatures: none; /* per kiso.css:203 */
-        font-variation-settings: initial; /* per kiso.css:194 */
+        font-variant-ligatures: none;
+        font-variation-settings: initial;
     }
 
     pre {
