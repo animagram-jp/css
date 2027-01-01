@@ -101,6 +101,8 @@
 
     /* preformatted text - use only for this feature */
     pre {
+        text-autospace: no-autospace;
+        text-spacing-trim: space-all;
         white-space: revert;
     }
 

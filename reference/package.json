@@ -2,7 +2,7 @@
   "name": "@animagram/css",
   "version": "0.1.16",
   "description": "Universal Design (variants included) system and CSS implementations.",
-  "license": "Apache-2.0",
+  "license": "Apache-2.0 AND MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/animagram-jp/css.git",
@@ -12,7 +12,7 @@
   "bugs": "https://github.com/animagram-jp/css/issues",
   "keywords": ["css", "design-system", "universal-design", "accessibility"],
   "type": "module",
-  "files": ["animagram_css.css"],
+  "files": ["animagram_css.css", "LICENSES"],
   "style": "animagram_css.css",
   "exports": {
     ".": "./animagram_css.css",
@@ -25,8 +25,8 @@
     "setup": "npx --yes playwright@$(node -p \"require('playwright-core/package.json').version\") install --with-deps --only-shell chromium",
     "test": "node test.mjs",
     "validate": "node validate.mjs",
-    "prepack": "sh build.sh && cp ../target/animagram_css.css ../LICENSE ../README.md .",
-    "postpack": "rm animagram_css.css LICENSE README.md"
+    "prepack": "sh build.sh && cp -r ../target/animagram_css.css ../LICENSE ../LICENSES ../README.md .",
+    "postpack": "rm -r animagram_css.css LICENSE LICENSES README.md"
   },
   "devDependencies": {
     "accessibility-checker-engine": "^4",
